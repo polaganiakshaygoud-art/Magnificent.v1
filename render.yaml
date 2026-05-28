@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: maison-luxe
+    runtime: python
+    buildCommand: pip install -r fashion/requirements.txt
+    startCommand: gunicorn --chdir fashion app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: PYTHONUNBUFFERED
+        value: "1"

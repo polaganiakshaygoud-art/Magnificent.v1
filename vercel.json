@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "fashion/app.py",
+      "use": "@vercel/python",
+      "config": {
+        "includeFiles": [
+          "fashion/**"
+        ]
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "fashion/app.py"
+    }
+  ]
+}
